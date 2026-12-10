@@ -83,12 +83,12 @@ footer{text-align:center;padding:25px;color:#999;border-top:1px solid #333}
 
 <script>
 const products = [
- {id:1,name:"Whey Protein",price:2499,icon:"🥤"},
- {id:2,name:"Creatine Monohydrate",price:899,icon:"💪"},
- {id:3,name:"Pre Workout",price:1299,icon:"⚡"},
- {id:4,name:"Mass Gainer",price:1899,icon:"🏋️"},
- {id:5,name:"Multivitamin",price:499,icon:"💊"},
- {id:6,name:"Protein Bar",price:149,icon:"🍫"}
+ {id:1,name:"Whey & Other Protein",price:0000,icon:"🥤"},
+ {id:2,name:"Creatine",price:0000,icon:"💪"},
+ {id:3,name:"Pre Workout",price:0000,icon:"⚡"},
+ {id:4,name:"Mass Gainer",price:0000,icon:"🏋️"},
+ {id:5,name:"Multivitamin",price:000,icon:"💊"},
+ {id:6,name:"Fish Oil & Other's",price:000,icon:"💊"}
 ];
 
 let cart=[];
@@ -136,7 +136,7 @@ function showCart(){
 
 function checkout(){
  if(!cart.length){alert("Please add products to your cart.");return;}
- const phone="91XXXXXXXXXX";
+ const phone="7411144628";
  const lines=cart.map(p=>`${p.name} x ${p.qty} = ₹${p.price*p.qty}`).join("\n");
  const total=cart.reduce((sum,p)=>sum+p.price*p.qty,0);
  const message=`Hello FITFUEL! I want to order:\n${lines}\nTotal: ₹${total}\nPlease confirm availability and delivery.`;
