@@ -83,12 +83,13 @@ footer{text-align:center;padding:25px;color:#999;border-top:1px solid #333}
 
 <script>
 const products = [
- {id:1,name:"Whey Protein",price:2499,icon:"🥤"},
- {id:2,name:"Creatine Monohydrate",price:899,icon:"💪"},
- {id:3,name:"Pre Workout",price:1299,icon:"⚡"},
- {id:4,name:"Mass Gainer",price:1899,icon:"🏋️"},
- {id:5,name:"Multivitamin",price:499,icon:"💊"},
- {id:6,name:"Protein Bar",price:149,icon:"🍫"}
+ {id:1,name:"Whey And Other Protein's",price:***",icon:"🥤"},
+ {id:2,name:"Creatine Monohydrate",price:****,icon:"💪"},
+ {id:3,name:"Pre Workout",price:****,icon:"⚡"},
+ {id:4,name:"Mass Gainer",price:****,icon:"🏋️"},
+ {id:5,name:"Multivitamin",price:***,icon:"💊"},
+ {id:6,name:"Fish Oil",price:***,icon:"💊"},
+ {id:5,name:"Other Suppliments",price:***,icon:"💊"},
 ];
 
 let cart=[];
