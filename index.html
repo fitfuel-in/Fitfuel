@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FITFUEL | Fuel Your Fitness</title>
+
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Arial,sans-serif;background:#101010;color:#fff}
@@ -17,6 +18,7 @@ nav a{color:white;text-decoration:none;margin-left:18px;font-size:14px}
 .hero h1 span{color:#e9bd55}
 .hero p{color:#ccc;margin-bottom:28px;line-height:1.6}
 .btn{background:#e9bd55;color:#111;padding:14px 25px;border:0;border-radius:5px;font-weight:bold;text-decoration:none;cursor:pointer}
+.btn:disabled{background:#777;cursor:not-allowed}
 section{padding:55px 7%}
 .heading{text-align:center;margin-bottom:30px}
 .heading h2{font-size:30px;color:#e9bd55;margin-bottom:9px}
@@ -29,15 +31,23 @@ section{padding:55px 7%}
 .card button{width:100%}
 .cart{background:#1c1c1c;border:1px solid #444;border-radius:10px;padding:20px;max-width:650px;margin:auto}
 .cart-item{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #333}
-.cart-item button{background:none;color:#e9bd55;border:0;cursor:pointer}
+.cart-item button{background:none;color:#e9bd55;border:0;cursor:pointer;font-size:20px}
 .cart-total{padding:18px 0;font-size:21px;color:#e9bd55;font-weight:bold}
 .info{background:#191919;text-align:center}
 .info p{color:#ccc;line-height:1.8}
+#deliveryPin{padding:14px;width: min(100%,280px);border-radius:5px;border:1px solid #777;font-size:16px}
 footer{text-align:center;padding:25px;color:#999;border-top:1px solid #333}
-@media(max-width:550px){header{padding:16px 5%}nav a{margin-left:9px;font-size:12px}.hero{padding:65px 5%}section{padding:45px 5%}}
+@media(max-width:550px){
+header{padding:16px 5%}
+nav a{margin-left:9px;font-size:12px}
+.hero{padding:65px 5%}
+section{padding:45px 5%}
+}
 </style>
 </head>
+
 <body>
+
 <header>
  <div class="logo">FIT<span>FUEL</span></div>
  <nav>
@@ -62,7 +72,10 @@ footer{text-align:center;padding:25px;color:#999;border-top:1px solid #333}
 </section>
 
 <section id="cart">
- <div class="heading"><h2>YOUR CART</h2><p>Your fitness journey starts here.</p></div>
+ <div class="heading">
+  <h2>YOUR CART</h2>
+  <p>Your fitness journey starts here.</p>
+ </div>
  <div class="cart">
   <div id="cart-items">Your cart is empty.</div>
   <div class="cart-total" id="total">Total: ₹0</div>
@@ -70,57 +83,29 @@ footer{text-align:center;padding:25px;color:#999;border-top:1px solid #333}
  </div>
 </section>
 
-
 <section class="info" id="delivery">
-  <div class="heading">
-    <h2>KARNATAKA DELIVERY</h2>
-    <p>FITFUEL delivers fitness nutrition across Karnataka.</p>
-  </div>
+ <div class="heading">
+  <h2>KARNATAKA DELIVERY</h2>
+  <p>FITFUEL delivers fitness nutrition across Karnataka.</p>
+ </div>
 
-  <p>
-    <strong>Dispatch Location:</strong> Bengaluru, Karnataka<br><br>
-    <strong>Delivery Coverage:</strong> All Karnataka<br><br>
-    <strong>Delivery Charges:</strong> Based on distance<br><br>
-    <strong>Delivery Confirmation:</strong> WhatsApp<br><br>
-    <strong>Availability:</strong> Subject to courier serviceability.
-  </p>
+ <p>
+  <strong>Dispatch Location:</strong> Bengaluru, Karnataka<br><br>
+  <strong>Delivery Coverage:</strong> All Karnataka<br><br>
+  <strong>Delivery Charges:</strong> Based on distance<br><br>
+  <strong>Delivery Confirmation:</strong> WhatsApp<br><br>
+  <strong>Availability:</strong> Subject to courier serviceability.
+ </p>
 
-  <br>
+ <br>
 
-  <input id="deliveryPin"
-    type="text"
-    maxlength="6"
-    inputmode="numeric"
-    placeholder="Enter 6-digit PIN code">
+ <input id="deliveryPin" type="text" maxlength="6"
+ inputmode="numeric" placeholder="Enter 6-digit PIN code">
 
-  <br><br>
+ <br><br>
 
-  <button class="btn" onclick="checkDelivery()">
-    CHECK DELIVERY
-  </button>
-<section>
-function checkDelivery() {
-  const pin = document.getElementById("deliveryPin").value.trim();
-
-  if (!/^[0-9]{6}$/.test(pin)) {
-    alert("Please enter a valid 6-digit PIN code.");
-    return;
-  }
-
-  const message =
-    "Hello FITFUEL! I want to check delivery availability.\n" +
-    "My PIN code: " + pin +
-    "\nPlease confirm delivery charges from Bengaluru.";
-
-  window.open(
-    "https://wa.me/917411144628?text=" +
-    encodeURIComponent(message),
-    "_blank"
-  );
-}
- 
+ <button class="btn" onclick="checkDelivery()">CHECK DELIVERY</button>
 </section>
- 
 
 <footer>
  © 2026 FITFUEL. All rights reserved.<br>
@@ -128,13 +113,17 @@ function checkDelivery() {
 </footer>
 
 <script>
+
+// ADD YOUR PRODUCT PRICES HERE
+// Replace 0 with the actual price before accepting orders.
+
 const products = [
- {id:1,name:"Whey & Other Protein",price:000,icon:"🥤"},
- {id:2,name:"Creatine & BCAA",price:0000,icon:"💪"},
- {id:3,name:"Pre Workout",price:0000,icon:"⚡"},
- {id:4,name:"Mass Gainer",price:0000,icon:"🏋️"},
- {id:5,name:"Multivitamin ,Fish Oil & Other's",price:000,icon:"💊"},
- {id:6,name:"Shaker",price:000,icon:"🍫"}
+ {id:1,name:"Whey & Other Protein",price:0,icon:"🥤"},
+ {id:2,name:"Creatine & BCAA",price:0,icon:"💪"},
+ {id:3,name:"Pre Workout",price:0,icon:"⚡"},
+ {id:4,name:"Mass Gainer",price:0,icon:"🏋️"},
+ {id:5,name:"Multivitamins & Fish Oil",price:0,icon:"💊"},
+ {id:6,name:"Shaker",price:0,icon:"🥤"}
 ];
 
 let cart=[];
@@ -144,21 +133,30 @@ function showProducts(){
  <div class="card">
   <div class="product-img">${p.icon}</div>
   <h3>${p.name}</h3>
-  <div class="price">₹${p.price.toLocaleString("en-IN")}</div>
-  <button class="btn" onclick="addToCart(${p.id})">ADD TO CART</button>
+  <div class="price">
+   ${p.price>0 ? "₹"+p.price.toLocaleString("en-IN") : "Price coming soon"}
+  </div>
+  <button class="btn" ${p.price<=0?"disabled":""}
+   onclick="addToCart(${p.id})">
+   ${p.price>0 ? "ADD TO CART" : "COMING SOON"}
+  </button>
  </div>`).join("");
 }
 
 function addToCart(id){
+ const product=products.find(p=>p.id===id);
+ if(!product || product.price<=0)return;
+
  const item=cart.find(p=>p.id===id);
  if(item)item.qty++;
- else cart.push({...products.find(p=>p.id===id),qty:1});
+ else cart.push({...product,qty:1});
  showCart();
 }
 
 function changeQty(id,change){
  const item=cart.find(p=>p.id===id);
  if(!item)return;
+
  item.qty+=change;
  if(item.qty<=0)cart=cart.filter(p=>p.id!==id);
  showCart();
@@ -166,31 +164,70 @@ function changeQty(id,change){
 
 function showCart(){
  const box=document.getElementById("cart-items");
- if(!cart.length)box.innerHTML="Your cart is empty.";
- else box.innerHTML=cart.map(p=>`
- <div class="cart-item">
-  <span>${p.name}<br>₹${p.price} × ${p.qty}</span>
-  <span>
-   <button onclick="changeQty(${p.id},-1)">−</button>
-   ${p.qty}
-   <button onclick="changeQty(${p.id},1)">+</button>
-  </span>
- </div>`).join("");
+
+ if(!cart.length){
+  box.innerHTML="Your cart is empty.";
+ }else{
+  box.innerHTML=cart.map(p=>`
+   <div class="cart-item">
+    <span>${p.name}<br>₹${p.price} × ${p.qty}</span>
+    <span>
+     <button onclick="changeQty(${p.id},-1)">−</button>
+     ${p.qty}
+     <button onclick="changeQty(${p.id},1)">+</button>
+    </span>
+   </div>`).join("");
+ }
+
  const total=cart.reduce((sum,p)=>sum+p.price*p.qty,0);
- document.getElementById("total").textContent="Total: ₹"+total.toLocaleString("en-IN");
+ document.getElementById("total").textContent=
+ "Total: ₹"+total.toLocaleString("en-IN");
 }
 
 function checkout(){
- if(!cart.length){alert("Please add products to your cart.");return;}
+ if(!cart.length){
+  alert("Please add products to your cart.");
+  return;
+ }
+
  const phone="917411144628";
- const lines=cart.map(p=>`${p.name} x ${p.qty} = ₹${p.price*p.qty}`).join("\n");
+ const lines=cart.map(p=>
+  `${p.name} x ${p.qty} = ₹${p.price*p.qty}`
+ ).join("\n");
+
  const total=cart.reduce((sum,p)=>sum+p.price*p.qty,0);
+
  const message=`Hello FITFUEL! I want to order:\n${lines}\nTotal: ₹${total}\nPlease confirm availability and delivery.`;
- if(phone.includes("X")){alert("Please add your WhatsApp business number in the website code first.");return;}
- window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(message),"_blank");
+
+ window.open(
+  "https://wa.me/"+phone+"?text="+encodeURIComponent(message),
+  "_blank"
+ );
+}
+
+function checkDelivery(){
+ const pin=document.getElementById("deliveryPin").value.trim();
+
+ if(!/^[0-9]{6}$/.test(pin)){
+  alert("Please enter a valid 6-digit PIN code.");
+  return;
+ }
+
+ const message=
+ "Hello FITFUEL! I want to check delivery availability.\n"+
+ "My PIN code: "+pin+
+ "\nPlease confirm delivery availability and charges from Bengaluru.";
+
+ window.open(
+  "https://wa.me/917411144628?text="+encodeURIComponent(message),
+  "_blank"
+ );
 }
 
 showProducts();
+showCart();
+
 </script>
+
 </body>
 </html>
