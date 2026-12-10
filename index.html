@@ -136,7 +136,7 @@ function showCart(){
 
 function checkout(){
  if(!cart.length){alert("Please add products to your cart.");return;}
- const phone="91XXXXXXXXXX";
+ const phone="917411144628";
  const lines=cart.map(p=>`${p.name} x ${p.qty} = ₹${p.price*p.qty}`).join("\n");
  const total=cart.reduce((sum,p)=>sum+p.price*p.qty,0);
  const message=`Hello FITFUEL! I want to order:\n${lines}\nTotal: ₹${total}\nPlease confirm availability and delivery.`;
