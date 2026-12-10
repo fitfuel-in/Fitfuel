@@ -70,11 +70,57 @@ footer{text-align:center;padding:25px;color:#999;border-top:1px solid #333}
  </div>
 </section>
 
-<section class="info">
- <div class="heading"><h2>DELIVERY INFORMATION</h2></div>
- <p>Delivering across Karnataka, India.<br>
- Contact us on WhatsApp for product availability and delivery details.</p>
+
+<section class="info" id="delivery">
+  <div class="heading">
+    <h2>KARNATAKA DELIVERY</h2>
+    <p>FITFUEL delivers fitness nutrition across Karnataka.</p>
+  </div>
+
+  <p>
+    <strong>Dispatch Location:</strong> Bengaluru, Karnataka<br><br>
+    <strong>Delivery Coverage:</strong> All Karnataka<br><br>
+    <strong>Delivery Charges:</strong> Based on distance<br><br>
+    <strong>Delivery Confirmation:</strong> WhatsApp<br><br>
+    <strong>Availability:</strong> Subject to courier serviceability.
+  </p>
+
+  <br>
+
+  <input id="deliveryPin"
+    type="text"
+    maxlength="6"
+    inputmode="numeric"
+    placeholder="Enter 6-digit PIN code">
+
+  <br><br>
+
+  <button class="btn" onclick="checkDelivery()">
+    CHECK DELIVERY
+  </button>
+<section>
+function checkDelivery() {
+  const pin = document.getElementById("deliveryPin").value.trim();
+
+  if (!/^[0-9]{6}$/.test(pin)) {
+    alert("Please enter a valid 6-digit PIN code.");
+    return;
+  }
+
+  const message =
+    "Hello FITFUEL! I want to check delivery availability.\n" +
+    "My PIN code: " + pin +
+    "\nPlease confirm delivery charges from Bengaluru.";
+
+  window.open(
+    "https://wa.me/917411144628?text=" +
+    encodeURIComponent(message),
+    "_blank"
+  );
+}
+ 
 </section>
+ 
 
 <footer>
  © 2026 FITFUEL. All rights reserved.<br>
